@@ -1,17 +1,23 @@
 # ObservabilityMonitoringLabs
 
-Open-source observability stack labs covering Prometheus, Grafana, Alertmanager, Loki, and OpenTelemetry.
+Open-source observability and monitoring labs featuring **Prometheus**, **Node Exporter**, **Grafana**, and practical infrastructure/Kubernetes alert rules.
 
-## Repository Structure
+## What's Inside
+- **`01-prometheus-basic/prometheus.yml`** — Basic scrape configuration for Prometheus and Node Exporter.
+- **`01-prometheus-basic/alert-rules.yml`** — Core infrastructure alerts (`InstanceDown`, `HighCPUUsage`, `HighMemoryUsage`, `DiskSpaceLow`).
+- **`01-prometheus-basic/k8s-alert-rules.yml`** — Core Kubernetes alerts (`PodCrashLooping`, `NodeNotReady`, `HighPodRestarts`).
+- **`02-docker-compose-stack/docker-compose.yml`** — Single-command local stack for Prometheus, Node Exporter, and Grafana.
 
-- `.github/workflows/` — Central reusable workflows (`central-gh-pages.yaml`, `lint.yaml`, `security-scan.yaml`) connected to CentralGitHubWorkflow
-- `README.md` — Repository overview and structure
-- `releasenotes.md` — Tracks updates, pipeline changes, and repository revisions over time. Release notes automatically published to `gh-pages`.
+## Quick Start (Docker Compose)
+```bash
+cd 02-docker-compose-stack
+docker compose up -d
+```
 
-## Live Release Notes
-
-Deployed automatically via `devendra0905/CentralGitHubWorkflow`: 👉 [https://devendra0905.github.io/ObservabilityMonitoringLabs/](https://devendra0905.github.io/ObservabilityMonitoringLabs/)
+## Access URLs
+- **Prometheus:** `http://localhost:9090`
+- **Node Exporter:** `http://localhost:9100`
+- **Grafana:** `http://localhost:3000` (Default login: `admin` / `admin`)
 
 ---
-
-For any query, please contact: [singh.devops2107@gmail.com](mailto:singh.devops2107@gmail.com)
+For queries or collaboration: [singh.devops2107@gmail.com](mailto:singh.devops2107@gmail.com)
