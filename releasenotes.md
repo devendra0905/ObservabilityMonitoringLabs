@@ -4,6 +4,11 @@
 
 **Date** - **24 December 2026**
 
+- Added basic Prometheus, Node Exporter, Grafana Docker Compose stack, infrastructure & Kubernetes alert rules, and updated `README.md`.
+
+---
+**Date** - **24 December 2026**
+
 - Initial standardized repository setup.
 - Pre-configured centralized GitHub Actions workflows (gh-pages, Lint, Security Scan).
 - Configured standard branch structure (`master`, `release`) and automated GitHub Pages deployment.
