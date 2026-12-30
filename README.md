@@ -1,23 +1,32 @@
 # ObservabilityMonitoringLabs
 
-Open-source observability and monitoring labs featuring **Prometheus**, **Node Exporter**, **Grafana**, and practical infrastructure/Kubernetes alert rules.
+Observability and monitoring lab repository covering Prometheus, Alertmanager rules, Grafana, Node Exporter, and OpenTelemetry Collector configurations under `devendra0905`.
 
-## What's Inside
-- **`01-prometheus-basic/prometheus.yml`** — Basic scrape configuration for Prometheus and Node Exporter.
-- **`01-prometheus-basic/alert-rules.yml`** — Core infrastructure alerts (`InstanceDown`, `HighCPUUsage`, `HighMemoryUsage`, `DiskSpaceLow`).
-- **`01-prometheus-basic/k8s-alert-rules.yml`** — Core Kubernetes alerts (`PodCrashLooping`, `NodeNotReady`, `HighPodRestarts`).
-- **`02-docker-compose-stack/docker-compose.yml`** — Single-command local stack for Prometheus, Node Exporter, and Grafana.
+## Repository Structure
 
-## Quick Start (Docker Compose)
-```bash
-cd 02-docker-compose-stack
-docker compose up -d
-```
+* `.github/` — Centralized configuration and reusable GitHub Actions workflows connected to `CentralGitHubWorkflow`.
+* `prometheus-basic/` — Prometheus configuration and alert rules
+  * `prometheus.yml` — Core Prometheus scrape configuration
+  * `alert-rules.yml` — Infrastructure alerting rules
+  * `k8s-alert-rules.yml` — Kubernetes workload alerting rules
+* `docker-compose-stack/` — Local monitoring stack
+  * `docker-compose.yml` — Prometheus, Node Exporter, and Grafana stack
+* `opentelemetry-collector/` — OpenTelemetry Collector setup
+  * `otel-collector-config.yaml` — OTLP receiver, batch processor, and Prometheus/debug exporters
+* `docs/` — Supporting documentation and command references
+  * `ObservabilityMonitoringLabs-commands.txt` — Validation and troubleshooting CLI commands
+* `README.md` — Project overview and documentation
+* `releasenotes.md` — Release notes and update history
 
-## Access URLs
-- **Prometheus:** `http://localhost:9090`
-- **Node Exporter:** `http://localhost:9100`
-- **Grafana:** `http://localhost:3000` (Default login: `admin` / `admin`)
+## Branch Strategy
 
----
-For queries or collaboration: [singh.devops2107@gmail.com](mailto:singh.devops2107@gmail.com)
+* `master` — protected production/main branch
+* `release` — working branch for changes and Pull Requests
+* `gh-pages` — auto-generated release notes site
+
+## Quick Start
+
+    cd docker-compose-stack && docker compose up -d
+    promtool check config ../prometheus-basic/prometheus.yml
+
+For any query, please contact: [singh.devops2107@gmail.com](mailto:singh.devops2107@gmail.com)

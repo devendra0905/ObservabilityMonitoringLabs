@@ -1,0 +1,24 @@
+# ==========================================
+# OBSERVABILITY & MONITORING COMMANDS REFERENCE
+# ==========================================
+
+# 1. Prometheus & Alert Rules Validation
+promtool check config prometheus-basic/prometheus.yml
+promtool check rules prometheus-basic/alert-rules.yml
+promtool check rules prometheus-basic/k8s-alert-rules.yml
+
+# 2. Docker Compose Monitoring Stack
+cd docker-compose-stack
+docker compose up -d
+docker compose ps
+docker compose logs -f prometheus
+docker compose down
+
+# 3. Kubernetes Resource Monitoring
+kubectl top nodes
+kubectl top pods -A
+kubectl get pods -n monitoring
+
+# 4. OpenTelemetry Collector Validation (local container)
+docker run --rm -v "$(pwd)/opentelemetry-collector/otel-collector-config.yaml:/etc/otel/config.yaml:ro" \
+  otel/opentelemetry-collector:0.114.0 validate --config=/etc/otel/config.yaml
